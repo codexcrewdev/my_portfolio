@@ -1,0 +1,130 @@
+
+/* =========================================
+   SRIVATSA. — CUSTOM CURSOR
+   Desktop only
+========================================= */
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  html,
+  body,
+  a,
+  button {
+    cursor: none !important;
+  }
+
+  /* Main cursor */
+  .split-cursor {
+    --cursor-orbit: #171717;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10001;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+    opacity: 0;
+
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+
+    will-change: left, top;
+  }
+
+  /* Dark section contrast */
+  .split-cursor.cursor-on-dark {
+    --cursor-orbit: #f1f0ea;
+  }
+
+  /* Cursor visibility */
+  .split-cursor.cursor-active {
+    opacity: 1;
+  }
+
+  /* Main lime pointer */
+  .cursor-pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 15px;
+    height: 19px;
+
+    background: #b5f36d;
+
+    clip-path: polygon(
+      0 0,
+      100% 68%,
+      61% 75%,
+      45% 100%
+    );
+
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+
+    transition: transform 0.25s ease;
+  }
+
+  /* Orbit */
+  .cursor-orbit {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid transparent;
+    border-top-color: var(--cursor-orbit);
+    border-bottom-color: var(--cursor-orbit);
+
+    border-radius: 50%;
+
+    transform: rotate(-35deg);
+
+    transition:
+      border-color 0.25s ease,
+      transform 0.4s ease;
+  }
+
+  /* Orbit particles */
+  .cursor-orbit span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background: #b5f36d;
+    border-radius: 50%;
+  }
+
+  .cursor-orbit span:first-child {
+    top: -2px;
+    left: 14px;
+  }
+
+  .cursor-orbit span:last-child {
+    right: 5px;
+    bottom: -2px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES / REDUCED MOTION
+========================================= */
+
+@media (pointer: coarse),
+(prefers-reduced-motion: reduce) {
+  .split-cursor {
+    display: none !important;
+  }
+
+  html,
+  body,
+  a,
+  button {
+    cursor: auto !important;
+  }
+}

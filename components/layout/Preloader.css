@@ -1,0 +1,122 @@
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090909;
+  color: #f1f0ea;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.preloader-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  width: min(88%, 1400px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preloader-brand {
+  font-size: clamp(58px, 13vw, 180px);
+  font-weight: 750;
+  letter-spacing: -0.095em;
+  line-height: 1;
+  animation: preloader-brand-in 0.8s ease both;
+}
+
+.preloader-brand span {
+  color: #b5f36d;
+}
+
+.preloader-bottom {
+  width: 100%;
+  margin-top: clamp(65px, 10vh, 120px);
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 25px;
+}
+
+.preloader-caption,
+.preloader-year {
+  color: #858585;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  white-space: nowrap;
+}
+
+.preloader-progress {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.preloader-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: #b5f36d;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: preloader-progress 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes preloader-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .preloader-bottom {
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    margin-top: 65px;
+  }
+
+  .preloader-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .preloader-caption,
+  .preloader-year {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader,
+  .preloader-brand,
+  .preloader-progress-fill {
+    animation: none;
+    transition: none;
+  }
+
+  .preloader-progress-fill {
+    transform: scaleX(1);
+  }
+}
