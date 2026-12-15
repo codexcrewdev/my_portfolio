@@ -1,16 +1,30 @@
 
 import type { Metadata } from "next";
+
 import { client } from "@/lib/sanity/client";
 import { ALL_PROJECTS_QUERY } from "@/lib/sanity/queries";
+
 import WorkPageClient, {
   type WorkProject,
 } from "@/components/work/WorkPageClient";
-// import WorkPageCTA from "@/components/work/WorkPageCTA";
 
 export const metadata: Metadata = {
-  title: "Selected Work | Srivatsa Bhat",
+  title: "Web Development Projects | Portfolio of Srivatsa Bhat",
+
   description:
-    "A collection of websites, digital products and applications designed and built by Srivatsa Bhat.",
+    "Explore websites, web applications, SaaS products and e-commerce projects designed and developed by Srivatsa Bhat, a Web Developer in Udupi and Mangalore, Karnataka.",
+
+  alternates: {
+    canonical: "/work",
+  },
+
+  openGraph: {
+    title: "Selected Web Development Projects | Srivatsa Bhat",
+    description:
+      "Explore selected websites, digital products and web applications built by Srivatsa Bhat using Next.js, React and TypeScript.",
+    url: "/work",
+    type: "website",
+  },
 };
 
 export const revalidate = 60;
@@ -23,13 +37,11 @@ export default async function WorkPage() {
       ALL_PROJECTS_QUERY
     );
   } catch (error) {
-    console.error("Failed to fetch projects from Sanity:", error);
+    console.error(
+      "Failed to fetch projects from Sanity:",
+      error
+    );
   }
 
-  return (
-    <>
-      <WorkPageClient projects={projects} />
-      {/* <WorkPageCTA /> */}
-    </>
-  );
+  return <WorkPageClient projects={projects} />;
 }

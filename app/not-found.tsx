@@ -1,15 +1,32 @@
 
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Terminal } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Terminal,
+} from "lucide-react";
+
 import "./not-found.css";
+
+export const metadata: Metadata = {
+  title: "Page Not Found | Srivatsa Bhat",
+  description:
+    "The page you're looking for could not be found. Return to Srivatsa Bhat's portfolio to explore projects, expertise and contact information.",
+
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (
     <main className="not-found">
       <div className="nf-grid" />
 
-      <nav className="nf-nav">
-        <Link href="/" className="nf-logo">
+      <nav className="nf-nav" aria-label="404 page navigation">
+        <Link href="/" className="nf-logo" aria-label="Srivatsa Bhat homepage">
           SB<span>.</span>
         </Link>
 
@@ -27,7 +44,7 @@ export default function NotFound() {
             WELL, THIS IS AWKWARD.
           </span>
 
-          <h1>
+          <h1 aria-label="404 Page not found">
             4<span className="nf-zero">0</span>4
             <span className="nf-dot">.</span>
           </h1>
@@ -49,7 +66,10 @@ export default function NotFound() {
           <Link href="/" className="nf-home-button">
             <ArrowLeft size={17} />
             Take me home
-            <ArrowUpRight className="nf-button-arrow" size={16} />
+            <ArrowUpRight
+              className="nf-button-arrow"
+              size={16}
+            />
           </Link>
 
           <span className="nf-small-note">
@@ -58,7 +78,7 @@ export default function NotFound() {
         </div>
 
         <div className="nf-right">
-          <div className="nf-orbit">
+          <div className="nf-orbit" aria-hidden="true">
             <div className="nf-orbit-ring ring-a" />
             <div className="nf-orbit-ring ring-b" />
             <div className="nf-orbit-ring ring-c" />
@@ -74,6 +94,7 @@ export default function NotFound() {
             <span className="nf-orbit-label label-a">
               LOST IN SPACE
             </span>
+
             <span className="nf-orbit-label label-b">
               PAGE NOT FOUND
             </span>
@@ -97,8 +118,10 @@ export default function NotFound() {
 
             <div className="nf-terminal-body">
               <p>
-                <span className="nf-prompt">visitor@portfolio:~$</span>
-                locate requested-page
+                <span className="nf-prompt">
+                  visitor@portfolio:~$
+                </span>
+                {" "}locate requested-page
               </p>
 
               <p className="nf-error">
@@ -135,13 +158,15 @@ export default function NotFound() {
             </div>
           </div>
 
-          <span className="nf-floating-code code-a">
+          <span className="nf-floating-code code-a" aria-hidden="true">
             {"{ }"}
           </span>
-          <span className="nf-floating-code code-b">
+
+          <span className="nf-floating-code code-b" aria-hidden="true">
             {"</>"}
           </span>
-          <span className="nf-floating-code code-c">
+
+          <span className="nf-floating-code code-c" aria-hidden="true">
             {"404!"}
           </span>
         </div>
@@ -150,7 +175,7 @@ export default function NotFound() {
       <footer className="nf-footer">
         <span>SRIVATSA J BHAT © 2026</span>
         <span>BUILT WITH CODE. LOST WITHOUT IT.</span>
-        <span>BACK TO REALITY ↗</span>
+        <Link href="/">BACK TO REALITY ↗</Link>
       </footer>
     </main>
   );
