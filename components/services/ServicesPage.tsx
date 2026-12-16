@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   CalendarDays,
   Palette,
+  Smartphone,
 } from "lucide-react";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
@@ -79,8 +80,23 @@ const services = [
     details: ["Interface design", "Design systems", "User experience"],
     icon: Palette,
     className: "service-card-ui",
-    theme: "lime",
+    theme: "dark",
   },
+  {
+  number: "07",
+  title: "Mobile Application Development",
+  description:
+    "Powerful, user-friendly mobile applications built to deliver seamless experiences across Android and iOS devices.",
+  details: [
+    "Android App Development",
+    "iOS App Development",
+    "Cross-platform Applications",
+    "API Integration",
+  ],
+  icon: Smartphone,
+  className: "service-card-mobile",
+  theme: "lime",
+},
 ];
 
 export default function ServicesPage() {
