@@ -82,21 +82,6 @@ const services = [
     className: "service-card-ui",
     theme: "dark",
   },
-  {
-  number: "07",
-  title: "Mobile Application Development",
-  description:
-    "Powerful, user-friendly mobile applications built to deliver seamless experiences across Android and iOS devices.",
-  details: [
-    "Android App Development",
-    "iOS App Development",
-    "Cross-platform Applications",
-    "API Integration",
-  ],
-  icon: Smartphone,
-  className: "service-card-mobile",
-  theme: "lime",
-},
 ];
 
 export default function ServicesPage() {
