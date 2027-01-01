@@ -24,6 +24,11 @@ export default function PointOfView() {
         underlineRef.current,
       ].filter((element): element is HTMLElement => element !== null);
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(elements, { backgroundSize: "100% 100%" });
+        return;
+      }
+
       gsap.set(elements, {
         backgroundSize: "0% 100%",
       });

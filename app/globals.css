@@ -148,6 +148,12 @@ footer {
 }
 
 /* Accessibility */
+
+/* Keep keyboard focus clear of the fixed navbar */
+:where(a, button, input, textarea) {
+  scroll-margin-block: 110px 40px;
+}
+
 ::selection {
   background: var(--accent);
   color: #090909;

@@ -6,7 +6,7 @@
 .work-page {
   --work-bg: #f1f0ea;
   --work-ink: #101114;
-  --work-muted: #77777b;
+  --work-muted: #66666b;
   --work-accent: #f0442e;
   --work-lime: #b5f36d;
   --work-line: rgba(16, 17, 20, 0.12);
@@ -71,7 +71,7 @@
   gap: 13px;
   margin-bottom: 34px;
 
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.7px;
 }
@@ -216,7 +216,7 @@
   border-bottom: 1px solid rgba(16, 17, 20, 0.35);
 
   color: var(--work-ink);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.3px;
   text-decoration: none;
@@ -289,7 +289,7 @@
 
 .work-stat-item span {
   color: var(--work-muted);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-align: center;
@@ -308,7 +308,7 @@
   padding: 0 5px;
 
   color: #66666a;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -324,7 +324,7 @@
 
 .work-status-location {
   margin-left: auto;
-  color: #858589;
+  color: #66666b;
   letter-spacing: 1px;
 }
 
@@ -351,7 +351,7 @@
 .work-listing-label {
   display: inline-block;
   color: var(--work-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.7px;
 }
@@ -370,8 +370,8 @@
 
 .work-listing-note {
   margin-bottom: 5px;
-  color: #888;
-  font-size: 9px;
+  color: #66666b;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -503,7 +503,7 @@
   margin-bottom: 12px;
 
   color: #ff806b;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -605,7 +605,7 @@
   max-width: 350px;
   margin: 14px 0 25px;
 
-  color: #777;
+  color: #66666b;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -702,7 +702,7 @@
   .work-hero-eyebrow {
     gap: 9px;
     margin-bottom: 35px;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.1px;
   }
 
@@ -772,18 +772,18 @@
   }
 
   .work-stat-item span {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.6px;
   }
 
   .work-hero-status {
     min-height: 40px;
     gap: 8px;
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .work-status-location {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   /* Listing */
@@ -804,7 +804,7 @@
 
   .work-listing-note {
     margin-top: 5px;
-    font-size: 7px;
+    font-size: 11px;
     text-align: right;
   }
 
@@ -825,7 +825,7 @@
   .work-filter {
     flex-shrink: 0;
     padding: 10px 15px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   /* Cards */
@@ -847,7 +847,7 @@
   }
 
   .work-card-category {
-    font-size: 9px;
+    font-size: 11px;
     margin-bottom: 9px;
   }
 
@@ -879,7 +879,7 @@
   }
 
   .work-hero-eyebrow {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .work-stat-item strong {

@@ -17,11 +17,11 @@ export default function Footer() {
           <div className="footer-message">
             <div className="footer-eyebrow">
               <span className="footer-status-dot" />
-              LET'S CREATE SOMETHING MEANINGFUL
+              LET&apos;S CREATE SOMETHING MEANINGFUL
             </div>
 
             <h2>
-              Let's build
+              Let&apos;s build
               <br />
               something <span>remarkable.</span>
             </h2>
@@ -34,7 +34,7 @@ export default function Footer() {
           <div className="footer-information">
             <div className="footer-column">
               <h3>EXPLORE</h3>
-              <nav>
+              <nav aria-label="Footer">
                 {footerLinks.map((link) => (
                   <Link key={link.label} href={link.href}>
                     {link.label}
@@ -46,8 +46,8 @@ export default function Footer() {
             <div className="footer-column">
               <h3>CONNECT</h3>
               <div className="footer-connect">
-                <a href="mailto:hello@srivatsabhat.me">
-                  hello@srivatsabhat.me
+                <a href="mailto:hello@srivatsajbhat.me">
+                  hello@srivatsajbhat.me
                 </a>
                 <a href="https://www.linkedin.com/in/srivatsajbhat" target="_blank" rel="noreferrer">
                   LinkedIn ↗

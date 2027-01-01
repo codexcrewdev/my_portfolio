@@ -16,12 +16,12 @@ export default function WorkPageCTA() {
           <h2>
             Got an idea?
             <br />
-            <span>Let's make it real.</span>
+            <span>Let&apos;s make it real.</span>
           </h2>
 
           <p>
             From a fresh website to a complete digital product,
-            let's turn your next big idea into something people
+            let&apos;s turn your next big idea into something people
             can actually use.
           </p>
 
@@ -49,7 +49,7 @@ export default function WorkPageCTA() {
           </span>
         </div>
 
-        <span className="work-cta-index">LET'S BUILD / 01</span>
+        <span className="work-cta-index">LET&apos;S BUILD / 01</span>
       </div>
     </section>
   );

@@ -2,13 +2,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
 } from "lucide-react";
 import { urlFor } from "@/lib/sanity/image";
+import SanityImage from "@/components/ui/SanityImage";
 import WorkPageCTA from "./WorkPageCTA";
 import "./WorkPage.css";
 
@@ -68,7 +68,7 @@ export default function WorkPageClient({
   }, [projects, activeFilter]);
 
   return (
-    <main className="work-page">
+    <div className="work-page">
 
       {/* HERO */}
       <section className="work-hero">
@@ -232,13 +232,12 @@ export default function WorkPageClient({
                   >
                     <div className="work-card-image">
                       {imageUrl ? (
-                        <Image
+                        <SanityImage
                           src={imageUrl}
                           alt={`${project.title} project preview`}
                           fill
-                          unoptimized
                           priority={index < 2}
-                          sizes="(max-width: 650px) 90vw, 50vw"
+                          sizes="(max-width: 650px) 115vw, 60vw"
                         />
                       ) : (
                         <div className="work-image-placeholder" />
@@ -290,6 +289,6 @@ export default function WorkPageClient({
       {/* FINAL CTA */}
       <WorkPageCTA />
 
-    </main>
+    </div>
   );
 }

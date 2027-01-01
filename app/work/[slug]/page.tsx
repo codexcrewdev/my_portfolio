@@ -1,6 +1,5 @@
 
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -11,6 +10,9 @@ import {
 import { notFound } from "next/navigation";
 import { client } from "@/lib/sanity/client";
 import { urlFor } from "@/lib/sanity/image";
+import SanityImage from "@/components/ui/SanityImage";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, sharedOpenGraph } from "@/lib/seo";
 import "./ProjectDetail.css";
 
 type Project = {
@@ -65,6 +67,15 @@ async function getProject(slug: string): Promise<Project | null> {
   );
 }
 
+// Prebuild known projects; new slugs are rendered on first visit, then cached.
+export async function generateStaticParams() {
+  return client.fetch<{ slug: string }[]>(
+    `*[_type == "project" && defined(slug.current)] {
+      "slug": slug.current
+    }`
+  );
+}
+
 const categoryLabels: Record<string, string> = {
   website: "Website",
   "web-application": "Web Application",
@@ -73,6 +84,15 @@ const categoryLabels: Record<string, string> = {
   ecommerce: "E-commerce",
   other: "Digital Project",
 };
+
+function getShareImageUrl(coverImage: NonNullable<Project["coverImage"]>) {
+  return urlFor(coverImage)
+    .width(1200)
+    .height(630)
+    .fit("crop")
+    .format("jpg")
+    .url();
+}
 
 function formatLabel(value?: string) {
   if (!value) return "Digital";
@@ -92,13 +112,30 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | Srivatsa Bhat",
+      title: "Project Not Found",
     };
   }
 
+  const url = `/work/${project.slug}`;
+  const title = `${project.title} | Srivatsa Bhat`;
+  const description = project.shortDescription;
+  const images = project.coverImage
+    ? [
+        {
+          url: getShareImageUrl(project.coverImage),
+          width: 1200,
+          height: 630,
+          alt: `${project.title} project preview`,
+        },
+      ]
+    : sharedOpenGraph.images;
+
   return {
-    title: `${project.title} | Srivatsa Bhat`,
-    description: project.shortDescription,
+    title: project.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { ...sharedOpenGraph, title, description, url, images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
@@ -123,6 +160,48 @@ export default async function ProjectDetailPage({
         .auto("format")
         .url()
     : null;
+
+  const projectUrl = `${SITE_URL}/work/${project.slug}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${projectUrl}#project`,
+        url: projectUrl,
+        name: project.title,
+        description: project.shortDescription,
+        image: project.coverImage
+          ? getShareImageUrl(project.coverImage)
+          : undefined,
+        creator: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: "Srivatsa Bhat",
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${SITE_URL}/work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   const storyItems = [
     {
@@ -158,7 +237,8 @@ export default async function ProjectDetailPage({
     project.stack?.filter((item) => item.trim()) ?? [];
 
   return (
-    <main className="project-detail">
+    <div className="project-detail">
+      <JsonLd data={jsonLd} />
 
       {/* =====================================
           01 — PROJECT INTRODUCTION
@@ -274,13 +354,12 @@ export default async function ProjectDetailPage({
         <div className="project-cover-frame">
 
           {imageUrl ? (
-            <Image
+            <SanityImage
               src={imageUrl}
               alt={`${project.title} project preview`}
               fill
               priority
-              unoptimized
-              sizes="(max-width: 1600px) 92vw, 1600px"
+              sizes="(max-width: 700px) 120vw, (max-width: 1600px) 92vw, 1600px"
             />
           ) : (
             <div className="project-cover-placeholder">
@@ -553,7 +632,7 @@ export default async function ProjectDetailPage({
 
           <p>
             Have a website, application or digital product
-            in mind? Let's make something meaningful.
+            in mind? Let&apos;s make something meaningful.
           </p>
 
           <Link
@@ -579,6 +658,6 @@ export default async function ProjectDetailPage({
 
       </section>
 
-    </main>
+    </div>
   );
 }

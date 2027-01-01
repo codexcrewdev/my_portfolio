@@ -1,8 +1,10 @@
 
 import type { MetadataRoute } from "next";
 import { client } from "@/lib/sanity/client";
+import { SITE_URL as BASE_URL } from "@/lib/seo";
 
-const BASE_URL = "https://www.srivatsajbhat.me";
+// Pick up newly published projects without a redeploy.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await client.fetch<

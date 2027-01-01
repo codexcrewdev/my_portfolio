@@ -3,7 +3,7 @@
 
 import { useState, type FormEvent } from "react";
 // import Image from "next/image";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import "./Contact.css";
 
 const projectTypes = [
@@ -138,6 +138,7 @@ export default function Contact() {
                   <input
                     type="text"
                     name="name"
+                    autoComplete="name"
                     placeholder="Your name"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
@@ -150,6 +151,7 @@ export default function Contact() {
                   <input
                     type="email"
                     name="email"
+                    autoComplete="email"
                     placeholder="you@company.com"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
@@ -162,6 +164,7 @@ export default function Contact() {
                   <input
                     type="text"
                     name="company"
+                    autoComplete="organization"
                     placeholder="Company or project name"
                     value={company}
                     onChange={(event) => setCompany(event.target.value)}

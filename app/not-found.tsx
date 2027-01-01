@@ -10,7 +10,7 @@ import {
 import "./not-found.css";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Srivatsa Bhat",
+  title: "Page Not Found",
   description:
     "The page you're looking for could not be found. Return to Srivatsa Bhat's portfolio to explore projects, expertise and contact information.",
 
@@ -22,21 +22,17 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="not-found">
+    <div className="not-found">
       <div className="nf-grid" />
 
-      <nav className="nf-nav" aria-label="404 page navigation">
-        <Link href="/" className="nf-logo" aria-label="Srivatsa Bhat homepage">
-          SB<span>.</span>
-        </Link>
-
+      <div className="nf-nav">
         <span className="nf-status">
           <i />
           SYSTEM OPERATIONAL
         </span>
 
         <span className="nf-code">ERROR / 404</span>
-      </nav>
+      </div>
 
       <section className="nf-content">
         <div className="nf-left">
@@ -59,7 +55,7 @@ export default function NotFound() {
             <p>
               We looked everywhere. Checked the frontend,
               backend and even asked the database.
-              No luck. This page simply doesn't exist.
+              No luck. This page simply doesn&apos;t exist.
             </p>
           </div>
 
@@ -73,7 +69,7 @@ export default function NotFound() {
           </Link>
 
           <span className="nf-small-note">
-            DON'T WORRY. YOUR CODE IS SAFE. PROBABLY.
+            DON&apos;T WORRY. YOUR CODE IS SAFE. PROBABLY.
           </span>
         </div>
 
@@ -177,6 +173,6 @@ export default function NotFound() {
         <span>BUILT WITH CODE. LOST WITHOUT IT.</span>
         <Link href="/">BACK TO REALITY ↗</Link>
       </footer>
-    </main>
+    </div>
   );
 }

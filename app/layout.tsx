@@ -7,9 +7,9 @@ import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/layout/Preloader";
 import CustomCursor from "@/components/layout/CustomCursor";
 
-import "./globals.css";
+import { SITE_URL, sharedOpenGraph } from "@/lib/seo";
 
-const SITE_URL = "https://www.srivatsajbhat.me";
+import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -46,10 +46,6 @@ export const metadata: Metadata = {
   creator: "Srivatsa Bhat",
   publisher: "Srivatsa Bhat",
 
-  alternates: {
-    canonical: "/",
-  },
-
   keywords: [
     "Srivatsa Bhat",
     "Web Developer in Udupi",
@@ -68,21 +64,11 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
-    type: "website",
-    locale: "en_IN",
+    ...sharedOpenGraph,
     url: SITE_URL,
-    siteName: "Srivatsa Bhat",
     title: "Srivatsa Bhat | Software Engineer & Web Developer",
     description:
       "Explore the portfolio of Srivatsa Bhat — building modern websites, digital products and web applications in Udupi, Mangalore and beyond.",
-    images: [
-      {
-        url: "/images/srivatsa.webp",
-        width: 1200,
-        height: 630,
-        alt: "Srivatsa Bhat — Software Engineer and Web Developer",
-      },
-    ],
   },
 
   twitter: {
@@ -120,7 +106,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The preloader script sets a data attribute on <html> before hydration.
+    <html lang="en" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
         <Preloader />
         <CustomCursor />

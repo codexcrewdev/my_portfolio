@@ -48,7 +48,7 @@ export default function Hero() {
 
         <div className="hero-intro">
           <span className="hero-eyebrow">
-            HELLO, I'M SRIVATSA BHAT <i />
+            HELLO, I&apos;M SRIVATSA BHAT <i />
             DEVELOPER & PRODUCT BUILDER
           </span>
 

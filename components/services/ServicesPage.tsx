@@ -84,10 +84,14 @@ const services = [
 ];
 
 export default function ServicesPage() {
-  const pageRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
       const heroElements = gsap.utils.toArray<HTMLElement>(
         ".services-hero-animate"
       );
@@ -118,7 +122,7 @@ export default function ServicesPage() {
   );
 
   return (
-    <main className="services-page" ref={pageRef}>
+    <div className="services-page" ref={pageRef}>
       {/* HERO */}
       <section className="services-hero">
         <div className="services-hero-inner">
@@ -284,14 +288,14 @@ export default function ServicesPage() {
           </div>
 
           <h2>
-            Let's build
+            Let&apos;s build
             <br />
             something <span>meaningful.</span>
           </h2>
 
           <p>
             Have an idea, a business challenge or a product to bring to life?
-            Let's talk about what comes next.
+            Let&apos;s talk about what comes next.
           </p>
 
           <Link href="/#contact" className="services-contact-button">
@@ -299,6 +303,6 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

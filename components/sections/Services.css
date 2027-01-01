@@ -8,7 +8,7 @@
   padding: clamp(90px, 10vw, 140px) 0;
 
   --services-accent: #b5f36d;
-  --services-muted: rgba(241, 240, 234, 0.48);
+  --services-muted: rgba(241, 240, 234, 0.56);
 }
 
 .services-inner {
@@ -47,7 +47,7 @@
 
 .services-header-note {
   color: var(--services-muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
 }
 
@@ -61,10 +61,10 @@
   margin-bottom: 58px;
 }
 
-.services-eyebrow {
+:where(.services-section) .services-eyebrow {
   margin: 0 0 18px;
   color: var(--services-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
 }
@@ -102,7 +102,7 @@
 
 /* CARDS */
 
-.service-card {
+:where(.services-section) .service-card {
   position: relative;
   min-width: 0;
   min-height: 370px;
@@ -127,43 +127,43 @@
 
 /* FIRST ROW: 7 / 5 */
 
-.service-card:nth-child(1) {
+:where(.services-section) .service-card:nth-child(1) {
   grid-column: span 7;
   min-height: 390px;
 }
 
-.service-card:nth-child(2) {
+:where(.services-section) .service-card:nth-child(2) {
   grid-column: span 5;
   min-height: 390px;
 }
 
 /* SECOND ROW: 5 / 7 */
 
-.service-card:nth-child(3) {
+:where(.services-section) .service-card:nth-child(3) {
   grid-column: span 5;
   min-height: 370px;
 }
 
-.service-card:nth-child(4) {
+:where(.services-section) .service-card:nth-child(4) {
   grid-column: span 7;
   min-height: 370px;
 }
 
 /* FEATURED CARD */
 
-.service-card-featured {
+:where(.services-section) .service-card-featured {
   background: var(--services-accent);
   color: #090909;
   border-color: var(--services-accent);
 }
 
-.service-card-featured:hover {
+:where(.services-section) .service-card-featured:hover {
   background: #c5ff83;
   border-color: #c5ff83;
   transform: translateY(-5px);
 }
 
-.service-card:not(.service-card-featured):hover {
+:where(.services-section) .service-card:not(.service-card-featured):hover {
   background: #202020;
   border-color: rgba(181, 243, 109, 0.55);
   transform: translateY(-5px);
@@ -171,7 +171,7 @@
 
 /* CARD TOP */
 
-.service-card-top {
+:where(.services-section) .service-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,7 +188,7 @@
 .service-category {
   margin-left: auto;
   color: var(--services-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-align: right;
@@ -206,32 +206,32 @@
   border-radius: 50%;
 }
 
-.service-card-featured .service-icon {
+:where(.services-section) .service-card-featured .service-icon {
   border-color: rgba(9, 9, 9, 0.3);
 }
 
 /* CARD CONTENT */
 
-.service-card-content {
+:where(.services-section) .service-card-content {
   max-width: 500px;
   margin: auto 0;
   padding: 36px 0;
 }
 
-.service-card-kicker {
+:where(.services-section) .service-card-kicker {
   margin: 0 0 16px;
   color: var(--services-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.15em;
 }
 
-.service-card-featured .service-card-kicker,
-.service-card-featured .service-category {
+:where(.services-section) .service-card-featured .service-card-kicker,
+:where(.services-section) .service-card-featured .service-category {
   color: rgba(9, 9, 9, 0.6);
 }
 
-.service-card-content h3 {
+:where(.services-section) .service-card-content h3 {
   margin: 0 0 20px;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(34px, 4.2vw, 58px);
@@ -240,8 +240,8 @@
   letter-spacing: -0.06em;
 }
 
-.service-card:nth-child(2) .service-card-content h3,
-.service-card:nth-child(3) .service-card-content h3 {
+:where(.services-section) .service-card:nth-child(2) .service-card-content h3,
+:where(.services-section) .service-card:nth-child(3) .service-card-content h3 {
   font-size: clamp(30px, 3.5vw, 46px);
 }
 
@@ -253,26 +253,26 @@
   line-height: 1.9;
 }
 
-.service-card-featured .service-description {
+:where(.services-section) .service-card-featured .service-description {
   color: rgba(9, 9, 9, 0.7);
 }
 
 .service-detail {
   margin: 22px 0 0;
   color: var(--services-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.7;
   letter-spacing: 0.04em;
 }
 
-.service-card-featured .service-detail {
+:where(.services-section) .service-card-featured .service-detail {
   color: #090909;
 }
 
 /* CARD BOTTOM */
 
-.service-card-bottom {
+:where(.services-section) .service-card-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -282,12 +282,12 @@
   border-top: 1px solid rgba(241, 240, 234, 0.14);
 
   color: var(--services-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
 
-.service-card-featured .service-card-bottom {
+:where(.services-section) .service-card-featured .service-card-bottom {
   color: rgba(9, 9, 9, 0.7);
   border-color: rgba(9, 9, 9, 0.2);
 }
@@ -299,7 +299,7 @@
   transition: transform 0.3s ease;
 }
 
-.service-card:hover .service-arrow {
+:where(.services-section) .service-card:hover .service-arrow {
   transform: translate(4px, -4px);
 }
 
@@ -314,7 +314,7 @@
   margin-top: 42px;
 
   color: var(--services-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -340,17 +340,17 @@
     row-gap: 16px;
   }
 
-  .service-card {
+  :where(.services-section) .service-card {
     padding: 26px;
   }
 
-  .service-card:nth-child(1),
-  .service-card:nth-child(2) {
+  :where(.services-section) .service-card:nth-child(1),
+  :where(.services-section) .service-card:nth-child(2) {
     min-height: 340px;
   }
 
-  .service-card:nth-child(3),
-  .service-card:nth-child(4) {
+  :where(.services-section) .service-card:nth-child(3),
+  :where(.services-section) .service-card:nth-child(4) {
     min-height: 330px;
   }
 }
@@ -391,31 +391,31 @@
     gap: 16px;
   }
 
-  .service-card:nth-child(1),
-  .service-card:nth-child(2),
-  .service-card:nth-child(3),
-  .service-card:nth-child(4) {
+  :where(.services-section) .service-card:nth-child(1),
+  :where(.services-section) .service-card:nth-child(2),
+  :where(.services-section) .service-card:nth-child(3),
+  :where(.services-section) .service-card:nth-child(4) {
     grid-column: 1;
     min-height: 310px;
   }
 
-  .service-card {
+  :where(.services-section) .service-card {
     padding: 26px;
   }
 
-  .service-card-content {
+  :where(.services-section) .service-card-content {
     padding: 30px 0;
   }
 
-  .service-card-content h3,
-  .service-card:nth-child(2) .service-card-content h3,
-  .service-card:nth-child(3) .service-card-content h3 {
+  :where(.services-section) .service-card-content h3,
+  :where(.services-section) .service-card:nth-child(2) .service-card-content h3,
+  :where(.services-section) .service-card:nth-child(3) .service-card-content h3 {
     font-size: clamp(34px, 9vw, 46px);
   }
 
   .services-footer {
     margin-top: 32px;
-    font-size: 8px;
+    font-size: 11px;
   }
 }
 
@@ -423,22 +423,22 @@
 
 @media (max-width: 400px) {
   .services-header-note {
-    font-size: 8px;
+    font-size: 11px;
   }
 
-  .service-card:nth-child(1),
-  .service-card:nth-child(2),
-  .service-card:nth-child(3),
-  .service-card:nth-child(4) {
+  :where(.services-section) .service-card:nth-child(1),
+  :where(.services-section) .service-card:nth-child(2),
+  :where(.services-section) .service-card:nth-child(3),
+  :where(.services-section) .service-card:nth-child(4) {
     min-height: 290px;
   }
 
-  .service-card {
+  :where(.services-section) .service-card {
     padding: 22px;
   }
 
   .service-category {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .service-description {
@@ -446,14 +446,14 @@
   }
 
   .service-detail {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card,
+  :where(.services-section) .service-card,
   .service-arrow {
     transition: none;
   }

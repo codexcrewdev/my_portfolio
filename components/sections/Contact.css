@@ -2,7 +2,7 @@
 .contact-section {
   --contact-bg: #f1f0ea;
   --contact-ink: #101114;
-  --contact-muted: #777770;
+  --contact-muted: #666660;
   --contact-accent: #f0442e;
   --contact-panel: #101010;
 
@@ -33,7 +33,7 @@
 .contact-eyebrow {
   flex-shrink: 0;
   color: var(--contact-accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
@@ -47,7 +47,7 @@
 .contact-availability-label {
   flex-shrink: 0;
   color: #696963;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.17em;
 }
@@ -117,15 +117,15 @@
 }
 
 .contact-meta-row span {
-  color: #777770;
-  font-size: 9px;
+  color: #666660;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.17em;
 }
 
 .contact-meta-row strong {
   color: var(--contact-ink);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.15em;
 }
@@ -232,7 +232,7 @@
   gap: 12px;
   margin-bottom: 25px;
   color: #929292;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2em;
 }
@@ -304,12 +304,13 @@
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-  color: #666;
+  color: #8a8a8a;
 }
 
 .contact-field input:focus,
 .contact-field textarea:focus {
   border-color: var(--contact-accent);
+  box-shadow: 0 0 0 1px var(--contact-accent);
   background: #1c1c1c;
 }
 
@@ -344,7 +345,7 @@
   background: transparent;
   color: #a7a7a7;
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
   transition:
     border-color 0.25s ease,
@@ -418,7 +419,7 @@
 
 .contact-response-note {
   color: #858585;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -428,8 +429,8 @@
   position: absolute;
   top: 50%;
   right: 13px;
-  color: #777;
-  font-size: 8px;
+  color: #8a8a8a;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2em;
   writing-mode: vertical-rl;
@@ -443,8 +444,8 @@
   justify-content: space-between;
   gap: 20px;
   padding-top: 23px;
-  color: #85857f;
-  font-size: 9px;
+  color: #666660;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -481,7 +482,7 @@
 
   .contact-project-option {
     padding: 7px 9px;
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -501,12 +502,14 @@
   }
 
   .contact-eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .contact-availability-label {
-    font-size: 7px;
+    flex-shrink: 1;
+    font-size: 11px;
     letter-spacing: 0.1em;
+    text-align: right;
   }
 
   .contact-layout {
@@ -553,7 +556,7 @@
   .contact-email {
     max-width: calc(100% - 110px);
     margin-top: auto;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .contact-email strong {
@@ -582,6 +585,12 @@
     height: 48px;
   }
 
+  /* iOS zooms the page when a focused field is under 16px */
+  .contact-field input,
+  .contact-field textarea {
+    font-size: 16px;
+  }
+
   .contact-project-options {
     gap: 8px;
   }
@@ -589,7 +598,7 @@
   .contact-project-option {
     min-height: 35px;
     padding: 8px 12px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .contact-message-field {
@@ -613,7 +622,7 @@
   }
 
   .contact-response-note {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .contact-vertical-note {
@@ -624,7 +633,7 @@
     flex-direction: column;
     gap: 9px;
     padding-top: 18px;
-    font-size: 8px;
+    font-size: 11px;
   }
 }
 

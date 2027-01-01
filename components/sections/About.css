@@ -60,7 +60,7 @@
 .about-top-count {
   flex-shrink: 0;
   color: #62625e;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
 }
@@ -407,8 +407,8 @@
   justify-content: space-between;
   gap: 20px;
   padding-top: 22px;
-  color: #777770;
-  font-size: 9px;
+  color: #666660;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.17em;
 }
@@ -483,7 +483,7 @@
   }
 
   .about-top-label {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .about-top-roles {
@@ -491,7 +491,7 @@
   }
 
   .about-top-count {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .about-main {
@@ -508,7 +508,7 @@
     display: block;
     margin-bottom: 15px;
     color: var(--about-accent);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.17em;
   }
@@ -585,7 +585,7 @@
   }
 
   .about-role span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .about-capabilities {
@@ -599,7 +599,7 @@
   }
 
   .about-capabilities-heading > span:first-child {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .about-capabilities-content {
@@ -643,7 +643,7 @@
 
   .about-bottom-note {
     padding-top: 18px;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.1em;
   }
 }
@@ -668,7 +668,7 @@
   }
 
   .about-bottom-note {
-    font-size: 7px;
+    font-size: 11px;
   }
 }
 

@@ -24,10 +24,10 @@
 .stack-eyebrow {
   display: block;
   margin-bottom: 25px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
-  color: #77766e;
+  color: #666660;
 }
 
 .stack-heading h2 {
@@ -44,7 +44,7 @@
 
 .stack-heading > p {
   max-width: 290px;
-  color: #737269;
+  color: #666660;
   font-size: 13px;
   line-height: 1.9;
   margin-bottom: 5px;
@@ -57,6 +57,7 @@
   width: 100%;
   height: min(68vw, 690px);
   min-height: 430px;
+  max-height: calc(100svh - 110px);
   isolation: isolate;
 }
 
@@ -103,7 +104,7 @@
   left: 28px;
   z-index: 2;
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
@@ -126,7 +127,7 @@
 }
 
 .stack-project-meta span {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -169,7 +170,7 @@
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 30px;
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
   backdrop-filter: blur(8px);
 }
 
@@ -199,8 +200,8 @@
   justify-content: center;
   gap: 18px;
   margin-top: 35px;
-  color: #77766e;
-  font-size: 9px;
+  color: #666660;
+  font-size: 11px;
   letter-spacing: 2px;
   text-align: center;
 }
@@ -221,8 +222,8 @@
 }
 
 .stack-empty > span {
-  color: #77766e;
-  font-size: 10px;
+  color: #666660;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
@@ -234,7 +235,7 @@
 }
 
 .stack-empty p {
-  color: #77766e;
+  color: #666660;
   font-size: 13px;
 }
 
@@ -251,8 +252,8 @@
 }
 
 .stack-footer > span {
-  color: #77766e;
-  font-size: 9px;
+  color: #666660;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -308,7 +309,7 @@
   .stack-stage {
     height: 125vw;
     min-height: 440px;
-    max-height: 580px;
+    max-height: min(580px, calc(100svh - 110px));
   }
 
   .stack-project-image {
@@ -322,7 +323,7 @@
   }
 
   .stack-project-info h3 {
-    font-size: clamp(38px, 10vw, 58px);
+    font-size: clamp(28px, 10vw, 58px);
   }
 
   .stack-project-info > p {
@@ -339,7 +340,7 @@
   }
 
   .stack-scroll-hint {
-    font-size: 8px;
+    font-size: 11px;
     gap: 10px;
   }
 
@@ -353,8 +354,26 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* No pinned stack: list the cards so every project is reachable.
+   Keep in sync with STACK_MEDIA in SelectedWorkStack.tsx. */
+
+@media (prefers-reduced-motion: reduce), (max-height: 559.98px) {
+  .stack-stage {
+    display: grid;
+    gap: 28px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
   .stack-project-card {
-    transform: none !important;
+    position: relative;
+    inset: auto;
+    height: min(68vw, 690px);
+    min-height: 440px;
+  }
+
+  .stack-scroll-hint {
+    display: none;
   }
 }

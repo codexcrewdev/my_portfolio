@@ -1,16 +1,22 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { urlFor } from "@/lib/sanity/image";
+import SanityImage from "@/components/ui/SanityImage";
 import type { Project } from "./SelectedWork";
 import "./SelectedWork.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const NAVBAR_HEIGHT = 82;
+
+// Keep in sync with the fallback media query in SelectedWork.css.
+const STACK_MEDIA =
+  "(prefers-reduced-motion: no-preference) and (min-height: 560px)";
 
 export default function SelectedWorkStack({
   projects,
@@ -19,7 +25,9 @@ export default function SelectedWorkStack({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  // Layout effect, not useEffect: ScrollTrigger's pin moves the stage into a
+  // spacer element, and that must be undone before React removes it.
+  useLayoutEffect(() => {
     const section = sectionRef.current;
 
     if (!section || projects.length === 0) return;
@@ -29,13 +37,14 @@ export default function SelectedWorkStack({
       section
     );
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const stage = section.querySelector<HTMLElement>(".stack-stage");
 
-    if (reducedMotion || cards.length <= 1) return;
+    if (!stage || cards.length <= 1) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(section);
+
+    // Otherwise SelectedWork.css lists the cards one after another.
+    mm.add(STACK_MEDIA, () => {
       gsap.set(cards[0], {
         xPercent: 0,
         rotation: 0,
@@ -56,8 +65,14 @@ export default function SelectedWorkStack({
 
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: section,
-          start: "top top",
+          trigger: stage,
+          // Centre the stage in the space below the fixed navbar.
+          start: () => {
+            const free =
+              window.innerHeight - NAVBAR_HEIGHT - stage.offsetHeight;
+
+            return `top ${NAVBAR_HEIGHT + Math.max(free / 2, 0)}px`;
+          },
           end: `+=${(cards.length - 1) * 100}%`,
           pin: true,
           scrub: 1,
@@ -92,9 +107,31 @@ export default function SelectedWorkStack({
           index + 0.1
         );
       });
-    }, section);
 
-    return () => ctx.revert();
+      // Off-screen cards can still receive keyboard focus: scroll to them.
+      const handleFocus = (event: FocusEvent) => {
+        const target = event.target as HTMLElement;
+        const index = cards.findIndex((card) => card.contains(target));
+        const trigger = timeline.scrollTrigger;
+
+        if (index < 0 || !trigger || !target.matches(":focus-visible")) return;
+
+        // Card n settles 0.95s after its step starts at n - 1.
+        const progress =
+          index === 0 ? 0 : (index - 0.05) / timeline.duration();
+
+        window.scrollTo(
+          0,
+          trigger.start + (trigger.end - trigger.start) * progress
+        );
+      };
+
+      stage.addEventListener("focusin", handleFocus);
+
+      return () => stage.removeEventListener("focusin", handleFocus);
+    });
+
+    return () => mm.revert();
   }, [projects.length]);
 
   return (
@@ -132,18 +169,17 @@ export default function SelectedWorkStack({
                 >
                   <div className="stack-project-image">
                     {project.coverImage && (
-                      <Image
+                      <SanityImage
                         src={urlFor(project.coverImage)
                           .width(1800)
                           .height(1200)
-                          .fit("crop")
+                          .fit("min")
                           .auto("format")
                           .url()}
                         alt={project.title}
                         fill
                         priority={index === 0}
-                        unoptimized
-                        sizes="(max-width: 700px) 94vw, 86vw"
+                        sizes="(max-width: 600px) 140vw, (max-width: 900px) 100vw, 88vw"
                       />
                     )}
 
